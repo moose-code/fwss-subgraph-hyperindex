@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: fwss-hyperindex
+description: Filecoin Warm Storage Service HyperIndex Indexer
+contracts:
+  - name: FilecoinWarmStorageService
+    abi_file_path: abis/FilecoinWarmStorageService.json
+    handler: src/EventHandlers.ts
+    events:
+      - event: "DataSetCreated(uint256 indexed dataSetId, uint256 indexed providerId, uint256 pdpRailId, uint256 cacheMissRailId, uint256 cdnRailId, address payer, address serviceProvider, address payee, string[] metadataKeys, string[] metadataValues)"
+      - event: "PieceAdded(uint256 indexed dataSetId, uint256 indexed pieceId, (bytes) pieceCid, string[] keys, string[] values)"
+      - event: "FaultRecord(uint256 indexed dataSetId, uint256 periodsFaulted, uint256 deadline)"
+      - event: "ServiceTerminated(uint256 indexed dataSetId)"
+chains:
+  - id: 314 # Filecoin Mainnet
+    start_block: 4800000
+    rpc_config:
+      url: https://api.node.glif.io
+    contracts:
+      - name: FilecoinWarmStorageService
+        address: 0x8408502033C418E1bbC97cE9ac48E5528F371A9f
+address_format: lowercase

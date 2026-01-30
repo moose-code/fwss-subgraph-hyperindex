@@ -1,0 +1,46 @@
+# DataSetCreated event entity
+type DataSetCreated {
+  id: ID!
+  block_number: Int!
+  timestamp: BigInt!
+  dataSetId: BigInt!
+  providerId: BigInt!
+  pdpRailId: BigInt!
+  cacheMissRailId: BigInt!
+  cdnRailId: BigInt!
+  payer: String!
+  serviceProvider: String!
+  payee: String!
+  metadataKeys: [String!]!
+  metadataValues: [String!]!
+}
+
+# PieceAdded event entity
+type PieceAdded {
+  id: ID!
+  block_number: Int!
+  timestamp: BigInt!
+  dataSetId: BigInt!
+  pieceId: BigInt!
+  pieceCidData: String!
+  keys: [String!]!
+  values: [String!]!
+}
+
+# FaultRecord event entity
+type FaultRecord {
+  id: ID!
+  block_number: Int!
+  timestamp: BigInt!
+  dataSetId: BigInt!
+  periodsFaulted: BigInt!
+  deadline: BigInt!
+}
+
+# ServiceTerminated event entity
+type ServiceTerminated {
+  id: ID!
+  block_number: Int!
+  timestamp: BigInt!
+  dataSetId: BigInt!
+}
